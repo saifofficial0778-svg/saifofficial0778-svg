@@ -672,11 +672,6 @@ I actively debug issues involving:
 
 ---
 
-# 📂 Other Projects
-
-### 📊 Result Analysis Tool
-
-A web application for processing student results and generating performance analysis/reporting.
 
 ### 🧪 MERN Learning Repository
 
