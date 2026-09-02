@@ -1,10 +1,12 @@
 # Hi, I'm Mohd Saif 👋
 
-### Full Stack Developer · MCA · Open to Work
+### Full Stack / Backend Engineer · AI Engineer · MCA · Open to Work
 
-I build **production-oriented full-stack applications** with a focus on backend architecture, authentication, database design, validation, security, and real-world business logic.
+I build **production-oriented full-stack and backend systems** with a focus on architecture, authentication, database design, validation, security, real-world business logic, and **practical AI integration**.
 
-Rather than building only tutorial projects, I focus on understanding **why a system is designed a certain way** — from authentication and authorization to transactions, multi-tenancy, financial data integrity, and scalable API architecture.
+My focus is on building complete systems — from designing backend architecture and APIs to integrating **LLMs, structured AI outputs, RAG, and AI agents** where they can solve real product problems.
+
+Rather than building only tutorial projects, I focus on understanding **why a system is designed a certain way** — from authentication and authorization to transactions, multi-tenancy, financial data integrity, scalable API architecture, and AI-powered workflows.
 
 ---
 
@@ -18,6 +20,10 @@ Rather than building only tutorial projects, I focus on understanding **why a sy
 * 🗄️ Relational database systems with MySQL
 * ✅ Request validation using Zod
 * 🔄 Transaction-safe business operations
+* 🤖 AI-powered applications using LLMs
+* 📦 Structured JSON outputs with Pydantic
+* 📚 RAG-based applications — currently learning
+* 🧠 AI Agents & tool-based workflows — currently learning
 * ☁️ Production deployments using Railway & Vercel
 
 ---
@@ -426,27 +432,27 @@ This keeps controllers clean and makes error handling centralized.
                     React Frontend
                          │
                          ▼
-                 Axios / API Calls
+                  Axios / API Calls
                          │
                          ▼
-                Express REST API
+                 Express REST API
                          │
-          ┌──────────────┴──────────────┐
-          │                             │
-   verifyToken                     Zod Validation
-          │                             │
-          └──────────────┬──────────────┘
+           ┌──────────────┴──────────────┐
+           │                             │
+    verifyToken                     Zod Validation
+           │                             │
+           └──────────────┬──────────────┘
                          ▼
-                    Controller
-                         │
-                         ▼
-                      Service
+                     Controller
                          │
                          ▼
-                    Repository
+                       Service
                          │
                          ▼
-                     MySQL
+                     Repository
+                         │
+                         ▼
+                       MySQL
 ```
 
 ---
@@ -508,13 +514,13 @@ User Registration / Login
           ↓
       Zod Validation
           ↓
-      Find User
+       Find User
           ↓
-   bcrypt Password Check
+    bcrypt Password Check
           ↓
        Generate JWT
           ↓
-        Login
+         Login
 ```
 
 JWT provides the authenticated identity:
@@ -615,6 +621,147 @@ This makes the application easier to scale as new college features are added.
 
 ---
 
+# 🤖 AI Engineering
+
+Alongside Full Stack and Backend Engineering, I am also building my foundation in **AI Engineering** with a focus on integrating AI into real applications and systems.
+
+My approach is not just:
+
+> "Call an LLM and display the response."
+
+I am learning how to build the **application layer around LLMs** — handling structured outputs, validation, context retrieval, and eventually agentic workflows.
+
+---
+
+## 🧠 LLM Integration
+
+I have started working with LLM APIs and understanding the practical flow of an LLM-powered application:
+
+```text
+Application
+    ↓
+Prompt / Input
+    ↓
+LLM API
+    ↓
+Model Response
+    ↓
+Structured Output
+    ↓
+Application Logic
+```
+
+I am also learning about:
+
+* LLM API calls
+* Tokens & token usage
+* Context
+* Model input/output
+* Structured responses
+* JSON outputs
+
+---
+
+# 📦 Structured LLM Outputs + Pydantic
+
+One important part of building reliable LLM applications is converting an unpredictable model response into **structured application data**.
+
+For example:
+
+```text
+Resume
+  ↓
+LLM
+  ↓
+JSON
+  ↓
+Pydantic Validation
+  ↓
+Structured Application Data
+```
+
+I am using **Pydantic** to define and validate the structure expected from an LLM.
+
+This makes LLM output easier and safer to consume inside an application.
+
+---
+
+# 📄 AI Mini Project — Resume Parser
+
+As part of my AI learning, I built a mini **Resume Parser** application.
+
+The application takes resume information and uses an LLM to extract structured information.
+
+```text
+Resume
+   ↓
+LLM
+   ↓
+Structured JSON
+   ↓
+Pydantic
+   ↓
+Validated Data
+   ↓
+Application
+```
+
+This project helped me understand the practical connection between:
+
+**LLMs + JSON + Pydantic + application logic**
+
+rather than treating an LLM as only a chatbot.
+
+---
+
+# 📚 RAG — Currently Learning
+
+I am currently learning **Retrieval-Augmented Generation (RAG)** and how it can be used to build applications that work with external/private knowledge.
+
+The basic architecture I am exploring:
+
+```text
+User Query
+    ↓
+Retriever
+    ↓
+Relevant Context
+    ↓
+LLM
+    ↓
+Grounded Response
+```
+
+The goal is to understand how retrieval, context, embeddings, vector databases, and LLM generation work together to create useful knowledge-based applications.
+
+---
+
+# 🤖 AI Agents — Currently Learning
+
+I am also exploring **AI Agents** and how LLMs can move beyond simple request → response applications.
+
+The concepts I am currently learning include:
+
+```text
+User Goal
+    ↓
+LLM / Agent
+    ↓
+Reason about Task
+    ↓
+Choose Tool
+    ↓
+Execute Action
+    ↓
+Observe Result
+    ↓
+Continue / Finish
+```
+
+The goal is to understand how **LLMs + tools + application logic** can be combined to build multi-step AI systems.
+
+---
+
 # 🧠 Engineering Principles I Follow
 
 ### Security First
@@ -641,6 +788,10 @@ Financial events such as payments should create history instead of destroying pr
 
 Common functionality should be centralized instead of duplicated.
 
+### AI With Purpose
+
+AI should solve a real problem inside a system rather than being added only as a feature for the sake of using AI.
+
 ### Production Thinking
 
 I actively debug issues involving:
@@ -652,6 +803,7 @@ I actively debug issues involving:
 * Environment variables
 * API security
 * Multi-tenancy
+* AI/LLM integration
 
 ---
 
@@ -664,7 +816,9 @@ I actively debug issues involving:
 | API            | REST API                                       |
 | Database       | MySQL, MongoDB                                 |
 | Authentication | JWT, bcrypt                                    |
-| Validation     | Zod                                            |
+| Validation     | Zod, Pydantic                                  |
+| AI             | LLM APIs, Structured Outputs, JSON             |
+| AI Learning    | RAG, AI Agents                                 |
 | Architecture   | Controller-Service-Repository                  |
 | Security       | RBAC, JWT-based tenant isolation               |
 | Deployment     | Railway, Vercel                                |
@@ -672,6 +826,7 @@ I actively debug issues involving:
 
 ---
 
+# 📂 Other Projects
 
 ### 🧪 MERN Learning Repository
 
@@ -717,15 +872,21 @@ Full Stack Development
         +
 Backend Architecture
         +
+AI Engineering
+        +
+LLM Applications
+        +
+RAG & AI Agents
+        +
 DSA & Problem Solving
         +
-Production-Grade Projects
+Production-Grade Systems
 ```
 
-I'm looking for opportunities where I can work on **real-world software systems**, contribute to backend/full-stack development, and continue growing as a software engineer.
+I'm looking for opportunities where I can work on **real-world software systems**, contribute to full-stack/backend development, integrate practical AI capabilities, and continue growing as a software engineer.
 
 ---
 
-### 🚀 Build. Debug. Learn. Ship.
+### 🚀 Build. Integrate. Debug. Learn. Ship.
 
-*I don't just want to write code that works — I want to understand why it works, how it can fail, and how to build it better.*
+*I don't just want to write code that works — I want to understand why it works, how it can fail, how AI can make it better, and how to build the complete system properly.*
