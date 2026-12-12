@@ -1,892 +1,208 @@
 # Hi, I'm Mohd Saif 👋
 
-### Full Stack / Backend Engineer · AI Engineer · MCA · Open to Work
+### Backend & Full Stack Developer | MCA 2027 | Node.js • React.js • Redis • Docker • AWS
 
-I build **production-oriented full-stack and backend systems** with a focus on architecture, authentication, database design, validation, security, real-world business logic, and **practical AI integration**.
+I build practical software systems with a focus on **backend engineering, scalable APIs, database design, security, and full-stack development**.
 
-My focus is on building complete systems — from designing backend architecture and APIs to integrating **LLMs, structured AI outputs, RAG, and AI agents** where they can solve real product problems.
+I enjoy solving real engineering problems — from designing multi-tenant SaaS applications and transaction-safe business workflows to building AI-powered applications and distributed systems.
 
-Rather than building only tutorial projects, I focus on understanding **why a system is designed a certain way** — from authentication and authorization to transactions, multi-tenancy, financial data integrity, scalable API architecture, and AI-powered workflows.
-
----
-
-## 🚀 What I Build
-
-* 🔐 Secure authentication & authorization systems
-* 🏫 Multi-tenant SaaS applications
-* 💰 Financial / fee management modules
-* 👥 Role-Based Access Control (RBAC)
-* 🧩 Modular REST APIs
-* 🗄️ Relational database systems with MySQL
-* ✅ Request validation using Zod
-* 🔄 Transaction-safe business operations
-* 🤖 AI-powered applications using LLMs
-* 📦 Structured JSON outputs with Pydantic
-* 📚 RAG-based applications — currently learning
-* 🧠 AI Agents & tool-based workflows — currently learning
-* ☁️ Production deployments using Railway & Vercel
+I'm currently pursuing my MCA and actively looking for **Software Engineer, Backend Developer, and Full Stack Developer opportunities for 2027**.
 
 ---
 
-# 🏫 Project 1 — EduSuite | Multi-Tenant School ERP
+## 🚀 Tech Stack
 
-A **production-oriented School ERP SaaS platform** designed to allow multiple schools to manage their operations from a single application while maintaining strict **tenant-level data isolation**.
+**Languages**
+- JavaScript (ES6+), TypeScript, Python, SQL
 
-### Live Application
+**Frontend**
+- React.js, HTML5, CSS3, Tailwind CSS
 
-**Frontend:** `school-erp-system-iota.vercel.app`
+**Backend**
+- Node.js, Express.js, REST APIs, Socket.IO
+- Controller-Service-Repository Architecture
+- Microservices, API Gateway
 
-### Core Modules
+**Databases & Caching**
+- MySQL, MongoDB, Redis, Qdrant
 
-* Authentication
-* User Management
-* Student Management
-* Teacher Management
-* Class & Section Management
-* Attendance
-* Academic Year
-* Fee Management
-* Role-Based Access Control
+**Cloud & DevOps**
+- Docker, AWS (EC2, ECR, ECS, IAM)
+- CI/CD, Railway, Vercel
 
----
+**AI & GenAI**
+- LangChain, LangGraph, LLM Integration
+- RAG, Embeddings, AI Agents, Tool Calling
+- Prompt Engineering, Pydantic
 
-## 🏢 Multi-Tenant Architecture
-
-The ERP follows a **shared-database multi-tenant architecture**.
-
-Every school has its own `school_id`, and tenant isolation is enforced at the backend/database query level.
-
-```text
-Client Request
-      ↓
-JWT
-      ↓
-verifyToken Middleware
-      ↓
-req.user = {
-    userId,
-    email,
-    role,
-    schoolId
-}
-      ↓
-Controller
-      ↓
-Service
-      ↓
-Repository
-      ↓
-SQL Query + school_id
-      ↓
-School-specific data
-```
-
-### 🔐 Why this matters
-
-The client does **not** decide which school it belongs to.
-
-Instead:
-
-```js
-const schoolId = req.user.schoolId;
-```
-
-The `schoolId` comes from the verified JWT payload.
-
-This prevents a user from simply changing:
-
-```text
-/schools/12/students
-```
-
-to:
-
-```text
-/schools/13/students
-```
-
-and accessing another school's data.
+**Security & Tools**
+- JWT, RBAC, bcrypt, Zod
+- Git, GitHub, Postman
 
 ---
 
-# 🔐 Authentication Architecture
+## 💻 Featured Projects
 
-Authentication is built using:
+### 1. EduSuite – Multi-Tenant School ERP SaaS
 
-* JWT
-* bcrypt
-* Middleware
-* Role-Based Access Control
-* Zod validation
+A school management platform designed to allow multiple schools to operate independently on a shared application with backend-enforced tenant isolation.
 
-### Login Flow
+**Tech:** React.js, Node.js, Express.js, MySQL, JWT, RBAC
 
-```text
-Login Request
-     ↓
-Zod Validation
-     ↓
-Find User
-     ↓
-Compare Password using bcrypt
-     ↓
-Generate JWT
-     ↓
-Return Token
-```
+**Key Features**
+- Multi-tenant architecture with school-level data isolation.
+- JWT authentication and role-based authorization.
+- Student, Teacher, Class and Attendance management.
+- Academic Year management.
+- Fee Management with installments and partial payments.
+- Concessions, scholarships, refunds and payment history.
+- Transaction-safe payment operations and audit logs.
+- Controller-Service-Repository architecture.
+- Zod request validation and centralized error handling.
 
-JWT contains trusted identity information:
-
-```js
-{
-    userId,
-    email,
-    role,
-    schoolId
-}
-```
-
-Protected requests then pass through:
-
-```text
-verifyToken
-     ↓
-Verify JWT
-     ↓
-Decode payload
-     ↓
-req.user
-     ↓
-Controller
-```
-
-Controllers never trust identity information sent from the client.
-
----
-
-# 🔑 RBAC — Role Based Access Control
-
-Different users have different permissions.
-
-```text
-Admin
- ├── Manage Students
- ├── Manage Teachers
- ├── Collect Fees
- └── Manage Academic Data
-
-Teacher
- ├── View Students
- └── Manage Attendance
-
-Student
- ├── View Profile
- ├── View Attendance
- └── View Fee Information
-```
-
-Authorization is handled through middleware instead of duplicating permission logic inside every controller.
-
-```text
-Request
-   ↓
-verifyToken
-   ↓
-requireRole(...)
-   ↓
-Controller
-```
-
-This keeps authorization centralized and maintainable.
-
----
-
-# 💰 Fee Management — Financial Core
-
-The Fee Management module is designed as a **financially sensitive module**, so the architecture focuses on data integrity, immutable payment history, and transaction safety.
-
-### Planned/Core Capabilities
-
-* Fee structure
-* Student fee assignment
-* Fee summary
-* Installments
-* Partial payments
-* Payment history
-* Late fees
-* Concessions
-* Scholarships
-* Refunds
-* Receipts
-* Reports & reconciliation
-* Audit logs
-
----
-
-## 🧮 Fee Summary + Payment Ledger
-
-Instead of overwriting a student's payment history, the system separates the **current financial state** from the **payment history**.
-
-### `fee_summary`
-
-One record represents the student's current fee position.
-
-```text
-student_id
-total_fee
-total_paid
-total_due
-```
-
-`total_due` is maintained using a MySQL **GENERATED column**:
-
-```text
-total_due = total_fee - total_paid
-```
-
-### `fee_logs`
-
-Every payment creates a new immutable record.
-
-```text
-Payment #1 → ₹5,000
-Payment #2 → ₹3,000
-Payment #3 → ₹2,000
-```
-
-The previous payments are never overwritten.
-
-This provides a reliable payment history and makes future reporting, reconciliation, refunds, and auditing much easier.
-
----
-
-# 💳 Payment Transaction Flow
-
-A payment operation can affect multiple pieces of data, therefore it is treated as an **atomic database transaction**.
-
-```text
-Collect Payment
-      ↓
-BEGIN TRANSACTION
-      ↓
-Create fee_log
-      ↓
-Update fee_summary
-      ↓
-Validate operation
-      ↓
-COMMIT
-```
-
-If something fails:
-
-```text
-ROLLBACK
-```
-
-So the system does not end up in a state where:
-
-```text
-Payment log created
-       +
-Fee summary not updated
-```
-
-This protects financial consistency.
-
----
-
-# 🧩 Backend Architecture — Controller Service Repository
-
-The backend follows a **CSR (Controller → Service → Repository)** architecture.
-
-```text
-Route
-  ↓
-Middleware
-  ↓
-Controller
-  ↓
-Service
-  ↓
-Repository
-  ↓
-MySQL
-```
-
-### Controller
-
-Responsible for:
-
-* Request/response handling
-* Calling services
-* Returning HTTP responses
-
-### Service
-
-Contains:
-
-* Business rules
-* Authorization/business decisions
-* Transactions
-* Cross-module logic
-
-### Repository
-
-Contains:
-
-* SQL queries
-* Database operations
-* Data access logic
-
-This separation keeps business logic away from controllers and database queries away from services.
-
----
-
-# ✅ Zod Validation
-
-Incoming request data is validated before reaching business logic.
-
-Example:
-
-```js
-const resetPasswordSchema = z.object({
-    newPassword: z.string().min(8)
-});
-```
-
-Validation protects APIs from invalid or unexpected input.
-
-```text
-Request
-   ↓
-Zod
-   ↓
-Valid Data
-   ↓
-Controller
-   ↓
-Service
-```
-
-This gives every module a consistent validation layer.
-
----
-
-# 🔒 Password Security
-
-Passwords are never stored directly.
-
-```text
-Plain Password
-      ↓
-bcrypt
-      ↓
-Password Hash
-      ↓
-Database
-```
-
-For generated credentials:
-
-```text
-Admin enrolls student
-        ↓
-Generate secure password
-        ↓
-bcrypt.hash(password, 10)
-        ↓
-Store hash
-        ↓
-Return plain password once
-```
-
-The plain password is **never stored** and is not retrievable later.
-
----
-
-# 🛡️ Error Handling
-
-The backend uses reusable utilities such as:
-
-```text
-AppError
-catchAsync
-```
-
-### `AppError`
-
-Creates consistent application errors.
-
-### `catchAsync`
-
-Prevents repetitive `try/catch` blocks around asynchronous controllers.
-
-This keeps controllers clean and makes error handling centralized.
-
----
-
-# 🏛️ High-Level ERP Architecture
-
-```text
-                    React Frontend
-                         │
-                         ▼
-                  Axios / API Calls
-                         │
-                         ▼
-                 Express REST API
-                         │
-           ┌──────────────┴──────────────┐
-           │                             │
-    verifyToken                     Zod Validation
-           │                             │
-           └──────────────┬──────────────┘
-                         ▼
-                     Controller
-                         │
-                         ▼
-                       Service
-                         │
-                         ▼
-                     Repository
-                         │
-                         ▼
-                       MySQL
-```
-
----
-
-# 🌐 Deployment
+**Architecture:**
 
 ```text
 React Frontend
-      ↓
-   Vercel
-
-Express Backend
-      ↓
-   Railway
-
+      |
+      v
+Express REST API
+      |
+      v
+Authentication Middleware
+      |
+      v
+Controller
+      |
+      v
+Service Layer
+      |
+      v
+Repository Layer
+      |
+      v
 MySQL Database
-      ↓
-   Railway
 ```
 
-I have also worked through real deployment/debugging issues including:
-
-* Environment variable configuration
-* Vercel SPA routing
-* Railway deployment configuration
-* bcrypt hash mismatches
-* Multi-tenant authorization bugs
-* Client-supplied `schoolId` security issues
+**Live Demo:** https://school-erp-system-iota.vercel.app
 
 ---
 
-# 🎓 Project 2 — SRMS Connect
+### 2. AI Code Review & Agentic IDE
 
-**SRMS Connect** is a centralized digital platform designed around the college ecosystem, bringing students, faculty, administration, and campus information into one system.
+An AI-powered development environment that interprets natural-language instructions and performs supported project file operations.
 
-The goal is to move common college interactions from disconnected channels into a **structured, role-aware digital platform**.
+**Tech:** React.js, Node.js, Express.js, Socket.IO, LangChain, LangGraph, Redis, Docker, AWS
 
-### Core Direction
-
-* 🔐 Secure authentication
-* 👥 Role-based users
-* 📢 Notices & announcements
-* 🎓 Academic information
-* 🧑‍🏫 Student–faculty interaction
-* 📝 Posts / social-style campus updates
-* ❤️ Likes & engagement
-* 💬 1-to-1 communication
-* 🤝 Mentorship
-* 📊 Role-specific dashboards
+**Key Features**
+- AI agent for natural-language coding instructions.
+- Supported file creation, editing and deletion.
+- LLM tool calling and agent workflows.
+- AI-powered code review and analysis.
+- Real-time workspace updates using Socket.IO.
+- Redis caching to reduce redundant processing.
+- Microservices architecture with centralized API Gateway.
+- Docker containerization and AWS deployment.
+- CI/CD automation.
 
 ---
 
-# 🔐 SRMS Connect — Authentication Design
+### 3. Personal Notes RAG – Semantic Search
 
-The authentication system follows the same security-first principles used in the ERP but is designed around the college ecosystem.
+A Retrieval-Augmented Generation application that answers questions using personal study notes.
 
-```text
-User Registration / Login
-          ↓
-      Zod Validation
-          ↓
-       Find User
-          ↓
-    bcrypt Password Check
-          ↓
-       Generate JWT
-          ↓
-         Login
-```
+**Tech:** Python, Qdrant, Sentence-Transformers, Groq, Pydantic
 
-JWT provides the authenticated identity:
-
-```js
-{
-    userId,
-    email,
-    role
-}
-```
-
-Every protected request goes through authentication middleware:
-
-```text
-Request
-   ↓
-verifyToken
-   ↓
-JWT Verification
-   ↓
-req.user
-   ↓
-Role Middleware
-   ↓
-Controller
-```
-
-The frontend is never treated as the source of truth for identity or permissions.
+**Key Features**
+- PDF and text extraction.
+- Text cleaning and heading-aware chunking.
+- Embedding generation using BAAI/bge-m3.
+- Vector storage and semantic retrieval using Qdrant.
+- Context-grounded LLM responses.
+- Retrieved top 3 chunks for answer generation.
+- Evaluation: 5 out of 6 test queries returned the correct chunk as the top result.
 
 ---
 
-# 👥 SRMS Connect — RBAC
+## 💼 Experience
 
-Different college roles require different access levels.
+### Full Stack Developer Intern – SRMS Connect
 
-```text
-Admin
- ├── Manage users
- ├── Manage notices
- └── Manage platform data
+**July 2026 | MERN Stack, MySQL, JWT**
 
-Faculty
- ├── Academic interaction
- ├── Student-related features
- └── Content / communication
-
-Student
- ├── View academic information
- ├── Campus interaction
- ├── Posts
- └── Mentorship / communication
-```
-
-The authorization layer is kept separate from controllers so new roles and permissions can be added without rewriting the entire application.
+- Built authentication flows including signup, login, logout and password reset.
+- Implemented JWT authentication and bcrypt password hashing.
+- Added RBAC for Student, Alumni and Admin roles.
+- Implemented account lockout after repeated failed login attempts.
+- Designed a three-layer MySQL schema.
+- Structured 30+ REST endpoints using Controller-Service-Repository architecture.
+- Integrated Cloudinary for media handling.
+- Used Zod for request validation.
 
 ---
 
-# 🧱 SRMS Connect — Modular Backend
+## 🌍 Open Source Contributions
 
-The backend is designed feature-by-feature rather than keeping everything inside one large controller structure.
+### BinaryBaconLabs/todo-app
 
-```text
-src/
-│
-├── modules/
-│   ├── auth/
-│   ├── users/
-│   ├── students/
-│   ├── faculty/
-│   ├── posts/
-│   ├── likes/
-│   ├── notices/
-│   ├── mentorship/
-│   └── chat/
-│
-├── middleware/
-├── utils/
-├── config/
-└── app.js
-```
+**Merged Pull Request: #65**
 
-Each module can follow:
+- Fixed repeated whitespace in todo creation and editing.
+- Added automated tests for add and edit flows.
+- All 48 tests passed.
+- PR approved and successfully merged.
 
-```text
-Routes
-  ↓
-Controller
-  ↓
-Service
-  ↓
-Repository
-  ↓
-Database
-```
-
-This makes the application easier to scale as new college features are added.
+🔗 [View Merged Pull Request #65](https://github.com/BinaryBaconLabs/todo-app/pull/65)
 
 ---
 
-# 🤖 AI Engineering
+## 🧠 Computer Science & Problem Solving
 
-Alongside Full Stack and Backend Engineering, I am also building my foundation in **AI Engineering** with a focus on integrating AI into real applications and systems.
+- Solved 145+ DSA problems.
+- 125+ problems on LeetCode.
+- 20+ problems on GeeksforGeeks.
+- LeetCode 50+ and 100+ Day Badges (2026).
+- Practicing Arrays, Strings, Hashing, Sliding Window, Binary Search, Trees and other DSA topics.
 
-My approach is not just:
-
-> "Call an LLM and display the response."
-
-I am learning how to build the **application layer around LLMs** — handling structured outputs, validation, context retrieval, and eventually agentic workflows.
-
----
-
-## 🧠 LLM Integration
-
-I have started working with LLM APIs and understanding the practical flow of an LLM-powered application:
-
-```text
-Application
-    ↓
-Prompt / Input
-    ↓
-LLM API
-    ↓
-Model Response
-    ↓
-Structured Output
-    ↓
-Application Logic
-```
-
-I am also learning about:
-
-* LLM API calls
-* Tokens & token usage
-* Context
-* Model input/output
-* Structured responses
-* JSON outputs
+**Core Subjects:** OOP, DBMS, Operating Systems, Computer Networks.
 
 ---
 
-# 📦 Structured LLM Outputs + Pydantic
+## 📜 Certifications
 
-One important part of building reliable LLM applications is converting an unpredictable model response into **structured application data**.
-
-For example:
-
-```text
-Resume
-  ↓
-LLM
-  ↓
-JSON
-  ↓
-Pydantic Validation
-  ↓
-Structured Application Data
-```
-
-I am using **Pydantic** to define and validate the structure expected from an LLM.
-
-This makes LLM output easier and safer to consume inside an application.
+- Oracle Certified Foundations Associate, Agentic AI – Oracle University (August 2026).
 
 ---
 
-# 📄 AI Mini Project — Resume Parser
+## 📊 GitHub Statistics
 
-As part of my AI learning, I built a mini **Resume Parser** application.
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=saifofficial0778-svg&show_icons=true&theme=default)
 
-The application takes resume information and uses an LLM to extract structured information.
-
-```text
-Resume
-   ↓
-LLM
-   ↓
-Structured JSON
-   ↓
-Pydantic
-   ↓
-Validated Data
-   ↓
-Application
-```
-
-This project helped me understand the practical connection between:
-
-**LLMs + JSON + Pydantic + application logic**
-
-rather than treating an LLM as only a chatbot.
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=saifofficial0778-svg&layout=compact&theme=default)
 
 ---
 
-# 📚 RAG — Currently Learning
+## 🎯 Currently Focused On
 
-I am currently learning **Retrieval-Augmented Generation (RAG)** and how it can be used to build applications that work with external/private knowledge.
-
-The basic architecture I am exploring:
-
-```text
-User Query
-    ↓
-Retriever
-    ↓
-Relevant Context
-    ↓
-LLM
-    ↓
-Grounded Response
-```
-
-The goal is to understand how retrieval, context, embeddings, vector databases, and LLM generation work together to create useful knowledge-based applications.
+- Backend Engineering and System Design.
+- Distributed Systems and Redis.
+- Docker, AWS and CI/CD.
+- DSA and technical interview preparation.
+- Practical AI Engineering, RAG and AI Agents.
 
 ---
 
-# 🤖 AI Agents — Currently Learning
+## 📫 Let's Connect
 
-I am also exploring **AI Agents** and how LLMs can move beyond simple request → response applications.
-
-The concepts I am currently learning include:
-
-```text
-User Goal
-    ↓
-LLM / Agent
-    ↓
-Reason about Task
-    ↓
-Choose Tool
-    ↓
-Execute Action
-    ↓
-Observe Result
-    ↓
-Continue / Finish
-```
-
-The goal is to understand how **LLMs + tools + application logic** can be combined to build multi-step AI systems.
+- **LinkedIn:** [Mohd Saif](https://linkedin.com/in/mohd-saif-svg)
+- **GitHub:** [saifofficial0778-svg](https://github.com/saifofficial0778-svg)
+- **LeetCode:** [MOSAIF1](https://leetcode.com/u/MOSAIF1/)
+- **Email:** saifofficial0778@gmail.com
 
 ---
 
-# 🧠 Engineering Principles I Follow
+### 💡 My Engineering Philosophy
 
-### Security First
+> Build real systems. Understand the architecture. Write reliable code. Test thoroughly. Keep learning.
 
-Never trust sensitive identity or authorization data from the client.
-
-### Separation of Concerns
-
-Controllers should not contain business logic or raw SQL.
-
-### Validation at the Boundary
-
-Validate incoming data before business logic executes.
-
-### Database Integrity
-
-Use constraints and transactions where operations involve multiple records.
-
-### Immutable History
-
-Financial events such as payments should create history instead of destroying previous state.
-
-### Reusable Utilities
-
-Common functionality should be centralized instead of duplicated.
-
-### AI With Purpose
-
-AI should solve a real problem inside a system rather than being added only as a feature for the sake of using AI.
-
-### Production Thinking
-
-I actively debug issues involving:
-
-* Authentication
-* Authorization
-* Database consistency
-* Deployment
-* Environment variables
-* API security
-* Multi-tenancy
-* AI/LLM integration
-
----
-
-# 🛠️ Tech Stack
-
-| Category       | Technologies                                   |
-| -------------- | ---------------------------------------------- |
-| Frontend       | React.js, Tailwind CSS, Recharts, Axios        |
-| Backend        | Node.js, Express.js                            |
-| API            | REST API                                       |
-| Database       | MySQL, MongoDB                                 |
-| Authentication | JWT, bcrypt                                    |
-| Validation     | Zod, Pydantic                                  |
-| AI             | LLM APIs, Structured Outputs, JSON             |
-| AI Learning    | RAG, AI Agents                                 |
-| Architecture   | Controller-Service-Repository                  |
-| Security       | RBAC, JWT-based tenant isolation               |
-| Deployment     | Railway, Vercel                                |
-| Tools          | Git, GitHub, Postman, VS Code, MySQL Workbench |
-
----
-
-# 📂 Other Projects
-
-### 🧪 MERN Learning Repository
-
-A continuously evolving repository containing practical work in:
-
-```text
-JavaScript
-Node.js
-Express.js
-MongoDB
-React
-REST APIs
-Authentication
-Backend Architecture
-```
-
-The repository documents actual implementation and learning progress rather than only storing tutorial code.
-
----
-
-# 📈 GitHub Activity
-
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=saifofficial0778-svg\&show_icons=true\&theme=default)
-
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=saifofficial0778-svg\&layout=compact)
-
----
-
-# 📫 Connect With Me
-
-**LinkedIn:** [Mohd Saif](https://linkedin.com/in/mohd-saif-svg)
-
-**GitHub:** [saifofficial0778-svg](https://github.com/saifofficial0778-svg)
-
-**Leetcode:** [MOSAIF1](https://leetcode.com/u/MOSAIF1/)
-
----
-
-## 💡 Currently Focused On
-
-```text
-Full Stack Development
-        +
-Backend Architecture
-        +
-AI Engineering
-        +
-LLM Applications
-        +
-RAG & AI Agents
-        +
-DSA & Problem Solving
-        +
-Production-Grade Systems
-```
-
-I'm looking for opportunities where I can work on **real-world software systems**, contribute to full-stack/backend development, integrate practical AI capabilities, and continue growing as a software engineer.
-
----
-
-### 🚀 Build. Integrate. Debug. Learn. Ship.
-
-*I don't just want to write code that works — I want to understand why it works, how it can fail, how AI can make it better, and how to build the complete system properly.*
+I'm open to opportunities where I can contribute to backend and full-stack engineering, work on real-world products, and grow as a software engineer.
