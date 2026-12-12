@@ -84,7 +84,7 @@ Repository Layer
 MySQL Database
 ```
 
-**Live Demo:** https://school-erp-system-iota.vercel.app
+**Live Demo:** 
 
 ---
 
@@ -126,7 +126,7 @@ A Retrieval-Augmented Generation application that answers questions using person
 
 ## 💼 Experience
 
-### Full Stack Developer Intern – SRMS Connect
+### Full Stack Developer Intern – SRMS CET
 
 **July 2026 | MERN Stack, MySQL, JWT**
 
