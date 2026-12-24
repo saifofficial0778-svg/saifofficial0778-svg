@@ -1,208 +1,70 @@
-# Hi, I'm Mohd Saif 👋
+# Hi, I'm Mohd Saif
 
-### Backend & Full Stack Developer | MCA 2027 | Node.js • React.js • Redis • Docker • AWS
+### Backend & GenAI Developer | Node.js, Express, Redis, Docker, AWS | LangGraph, RAG | MCA 2027
 
-I build practical software systems with a focus on **backend engineering, scalable APIs, database design, security, and full-stack development**.
+I build backend systems and AI-powered applications — APIs, authentication, caching, payments, and agentic workflows. I'm pursuing my MCA (expected 2027) at SRMS College of Engineering & Technology, Bareilly, and I'm open to Backend, SDE, and GenAI internships anywhere in India and remote.
 
-I enjoy solving real engineering problems — from designing multi-tenant SaaS applications and transaction-safe business workflows to building AI-powered applications and distributed systems.
-
-I'm currently pursuing my MCA and actively looking for **Software Engineer, Backend Developer, and Full Stack Developer opportunities for 2027**.
-
----
-
-## 🚀 Tech Stack
-
-**Languages**
-- JavaScript (ES6+), TypeScript, Python, SQL
-
-**Frontend**
-- React.js, HTML5, CSS3, Tailwind CSS
-
-**Backend**
-- Node.js, Express.js, REST APIs, Socket.IO
-- Controller-Service-Repository Architecture
-- Microservices, API Gateway
-
-**Databases & Caching**
-- MySQL, MongoDB, Redis, Qdrant
-
-**Cloud & DevOps**
-- Docker, AWS (EC2, ECR, ECS, IAM)
-- CI/CD, Railway, Vercel
-
-**AI & GenAI**
-- LangChain, LangGraph, LLM Integration
-- RAG, Embeddings, AI Agents, Tool Calling
-- Prompt Engineering, Pydantic
-
-**Security & Tools**
-- JWT, RBAC, bcrypt, Zod
-- Git, GitHub, Postman
+- Portfolio: https://my-portfolio-ebon-three-87.vercel.app
+- LinkedIn: https://www.linkedin.com/in/mohd-saif-svg
+- LeetCode: https://leetcode.com/u/MOSAIF1
 
 ---
 
-## 💻 Featured Projects
+## Tech Stack
 
-### 1. EduSuite – Multi-Tenant School ERP SaaS
+**Languages:** JavaScript, TypeScript, Python, SQL
 
-A school management platform designed to allow multiple schools to operate independently on a shared application with backend-enforced tenant isolation.
+**Backend:** Node.js, Express.js, REST APIs, Socket.IO, JWT, RBAC, Zod, Jest, Supertest
 
-**Tech:** React.js, Node.js, Express.js, MySQL, JWT, RBAC
+**Databases & Caching:** MySQL, MongoDB, PostgreSQL, Redis, Qdrant
 
-**Key Features**
-- Multi-tenant architecture with school-level data isolation.
-- JWT authentication and role-based authorization.
-- Student, Teacher, Class and Attendance management.
-- Academic Year management.
-- Fee Management with installments and partial payments.
-- Concessions, scholarships, refunds and payment history.
-- Transaction-safe payment operations and audit logs.
-- Controller-Service-Repository architecture.
-- Zod request validation and centralized error handling.
+**AI & GenAI:** LangChain, LangGraph, RAG, embeddings, tool calling, agentic workflows, Pydantic
 
-**Architecture:**
+**Cloud & DevOps:** Docker, AWS, CI/CD, Render, Vercel
 
-```text
-React Frontend
-      |
-      v
-Express REST API
-      |
-      v
-Authentication Middleware
-      |
-      v
-Controller
-      |
-      v
-Service Layer
-      |
-      v
-Repository Layer
-      |
-      v
-MySQL Database
-```
-
-**Live Demo:** 
+**Frontend:** React.js (basic), HTML, CSS, Tailwind CSS
 
 ---
 
-### 2. AI Code Review & Agentic IDE
+## Featured Projects
 
-An AI-powered development environment that interprets natural-language instructions and performs supported project file operations.
+### 1. Distributed Rate Limiter
+A production-style rate limiting service built with Node.js, Express, and Redis. Implements five algorithms — Fixed Window, Sliding Window Log, Sliding Window Counter, Token Bucket, and Leaky Bucket — each executed atomically through Redis Lua scripts to avoid race conditions. Includes reusable Express middleware, rate-limit headers, HTTP 429 responses, fail-open/fail-closed behaviour, and Jest/Supertest tests.
 
-**Tech:** React.js, Node.js, Express.js, Socket.IO, LangChain, LangGraph, Redis, Docker, AWS
+**Tech:** Node.js, Express, Redis, Lua, Jest, Docker
 
-**Key Features**
-- AI agent for natural-language coding instructions.
-- Supported file creation, editing and deletion.
-- LLM tool calling and agent workflows.
-- AI-powered code review and analysis.
-- Real-time workspace updates using Socket.IO.
-- Redis caching to reduce redundant processing.
-- Microservices architecture with centralized API Gateway.
-- Docker containerization and AWS deployment.
-- CI/CD automation.
+### 2. Saqafi Academy
+An online Islamic learning platform — courses, batches, enrollment, live classes, books, and payments. I designed the architecture and backend; the Node/Express API runs live on Render with Supabase (PostgreSQL), Razorpay payments in test mode, Google login, and push notifications. Built with AI assistance, which I review and direct.
 
----
+**Tech:** Node.js, Express, PostgreSQL (Supabase), Razorpay, React Native (Expo)
 
-### 3. Personal Notes RAG – Semantic Search
+### 3. Personal Notes RAG
+A retrieval-augmented generation system over personal notes: documents are chunked, embedded with BAAI/bge-m3, stored in Qdrant, and answers are grounded in retrieved chunks instead of free generation.
 
-A Retrieval-Augmented Generation application that answers questions using personal study notes.
+**Tech:** Python, Qdrant, Sentence-Transformers, LangChain
 
-**Tech:** Python, Qdrant, Sentence-Transformers, Groq, Pydantic
+### 4. School ERP System
+A school management system with student records, attendance, fee management, and role-based access. I wrote the backend logic myself — APIs, JWT/RBAC, database relations, and transaction-safe fee operations.
 
-**Key Features**
-- PDF and text extraction.
-- Text cleaning and heading-aware chunking.
-- Embedding generation using BAAI/bge-m3.
-- Vector storage and semantic retrieval using Qdrant.
-- Context-grounded LLM responses.
-- Retrieved top 3 chunks for answer generation.
-- Evaluation: 5 out of 6 test queries returned the correct chunk as the top result.
+**Tech:** Node.js, Express, MySQL, React
+
+### 5. SRMS Connect
+Alumni and student networking platform where I worked as a Full Stack Developer Intern. I built core modules and later deployed the project on AWS and set up a CI/CD pipeline for learning.
+
+**Tech:** Node.js, Express, MongoDB, React, AWS
 
 ---
 
-## 💼 Experience
+## What I'm Learning
 
-### Full Stack Developer Intern – SRMS CET
-
-**July 2026 | MERN Stack, MySQL, JWT**
-
-- Built authentication flows including signup, login, logout and password reset.
-- Implemented JWT authentication and bcrypt password hashing.
-- Added RBAC for Student, Alumni and Admin roles.
-- Implemented account lockout after repeated failed login attempts.
-- Designed a three-layer MySQL schema.
-- Structured 30+ REST endpoints using Controller-Service-Repository architecture.
-- Integrated Cloudinary for media handling.
-- Used Zod for request validation.
+- FastAPI and Pydantic for Python AI services
+- System design for backend interviews
+- DSA in Python
 
 ---
 
-## 🌍 Open Source Contributions
+## Contact
 
-### BinaryBaconLabs/todo-app
+Open to Backend / SDE / GenAI internships — remote across India, or on-site anywhere in India.
 
-**Merged Pull Request: #65**
-
-- Fixed repeated whitespace in todo creation and editing.
-- Added automated tests for add and edit flows.
-- All 48 tests passed.
-- PR approved and successfully merged.
-
-🔗 [View Merged Pull Request #65](https://github.com/BinaryBaconLabs/todo-app/pull/65)
-
----
-
-## 🧠 Computer Science & Problem Solving
-
-- Solved 145+ DSA problems.
-- 125+ problems on LeetCode.
-- 20+ problems on GeeksforGeeks.
-- LeetCode 50+ and 100+ Day Badges (2026).
-- Practicing Arrays, Strings, Hashing, Sliding Window, Binary Search, Trees and other DSA topics.
-
-**Core Subjects:** OOP, DBMS, Operating Systems, Computer Networks.
-
----
-
-## 📜 Certifications
-
-- Oracle Certified Foundations Associate, Agentic AI – Oracle University (August 2026).
-
----
-
-## 📊 GitHub Statistics
-
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=saifofficial0778-svg&show_icons=true&theme=default)
-
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=saifofficial0778-svg&layout=compact&theme=default)
-
----
-
-## 🎯 Currently Focused On
-
-- Backend Engineering and System Design.
-- Distributed Systems and Redis.
-- Docker, AWS and CI/CD.
-- DSA and technical interview preparation.
-- Practical AI Engineering, RAG and AI Agents.
-
----
-
-## 📫 Let's Connect
-
-- **LinkedIn:** [Mohd Saif](https://linkedin.com/in/mohd-saif-svg)
-- **GitHub:** [saifofficial0778-svg](https://github.com/saifofficial0778-svg)
-- **LeetCode:** [MOSAIF1](https://leetcode.com/u/MOSAIF1/)
-- **Email:** saifofficial0778@gmail.com
-
----
-
-### 💡 My Engineering Philosophy
-
-> Build real systems. Understand the architecture. Write reliable code. Test thoroughly. Keep learning.
-
-I'm open to opportunities where I can contribute to backend and full-stack engineering, work on real-world products, and grow as a software engineer.
+Email: saifofficial0778@gmail.com
